@@ -26,7 +26,7 @@ pokemon = [
     {name: "Gholdengo", ogRegion:"Paldea", dexNum:1000, price:250000, img:"1000Gholdengo.png"},
 ]
 
-//Inject "shops"into the container in index.html //
+//Inject "shops" into the container in index.html //
 
 function displayShops(item) {
   const container = document.querySelector(".container");
@@ -44,7 +44,7 @@ function displayShops(item) {
 
 pokemon.forEach((mon) => displayShops(mon))
 
-//Adds items into cart, and also remove buttons//
+//Injects items into the cart w/ remove buttons//
 
 function addcart(item) {
   const cart = document.querySelector(".cart");
@@ -58,11 +58,12 @@ function addcart(item) {
   );
 }
 
-//When you press a button, find the shop that it's in and add it to the cart and push price to cart aswell//
+//Detects a click in the container, if its a button, grabs the button to push the price to the cart array, and also runs the function for injecting the item into the html cart
 
-const buttons = document.querySelectorAll("button");
-buttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
+document.querySelector(".container").addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
     const id = Number(button.getAttribute("data-item"));
     const selectedPokemon = pokemon.find((p) => p.dexNum === id);
 
@@ -77,13 +78,13 @@ buttons.forEach((button) =>
       addcart(selectedPokemon)
       console.log(selectedPokemon) //test//
 }}),
-);
 
 //Remove button, grab ammount removed, and push it to cart as negative, and recalculate total//
 
 document.querySelector(".cart").addEventListener("click", function (event) {
   const button = event.target.closest(".removebutton");
   if (!button) return;
+
   button.closest(".item").remove();
   const removal = Number(button.getAttribute("data-price"));
   cart.push(-removal)
@@ -100,7 +101,6 @@ document.querySelector(".cart").addEventListener("click", function (event) {
 const filterbuttons = document.querySelectorAll(".filterButton");
 filterbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    console.log("It works ig")
     const filtering = String(button.getAttribute("data-filter"));
     document.querySelectorAll(".shop").forEach((shop) => shop.remove());
     if (filtering === "kantoFilter"){
