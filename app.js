@@ -1,5 +1,5 @@
 
-//DEFINE OBJECTS//
+//Define the pokemon and cart array//
 
 cart = []
 
@@ -32,7 +32,7 @@ function displayShops(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="shop">
+    `<div class="shop" data-region ="${item.ogRegion}>
         <h3 class="text"> ${item.name} </h3>
         <h3 class="text"> No. ${item.dexNum}</h3>
         <h3 class="text"> ${item.ogRegion}</h3>
@@ -97,12 +97,14 @@ document.querySelector(".cart").addEventListener("click", function (event) {
 });
 
 //Listens to when a filter is clicked, removes all shops and then checks which region it filters, only injecting the pokemon that fit the regions
-
+//According to Whalen just hide and appear the shops instead of removing and injecting (holy chud)
+/*
 const filterbuttons = document.querySelectorAll(".filterButton");
 filterbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    const filtering = String(button.getAttribute("data-filter"));
-    document.querySelectorAll(".shop").forEach((shop) => shop.remove());
+    const filtering = String(button.getAttribute("data-filter"))
+    const container = document.querySelector(".container")
+    container.innerHTML = ""
     if (filtering === "kantoFilter"){
       pokemon.forEach((mon) => {
       if (mon.ogRegion === "Kanto") {
@@ -125,6 +127,30 @@ filterbuttons.forEach((button) =>
       pokemon.forEach((mon) => displayShops(mon))
       }})
     );
+*/
+
+
+
+
+function filterByReg(region) {
+  document.querySelectorAll(".shop").forEach((shop) =>  {
+    let shopReg = shop.getAttribute("data-region");
+    if (shopReg === region || category === "all"){
+      shop.computedStyleMap.display = "";
+    } else {
+      shop.style.display = "none";
+    }    
+ });
+}
+
+const filterbuttons2 = document.querySelectorAll(".filterButton");
+filterbuttons2.forEach((button) =>
+  button.addEventListener("click", function (event) {
+        const filtering2 = String(button.getAttribute("data-filter"))
+        filterByReg(filtering2)
+}))
+
+//reset filters to kantoFilter and etc.
 
 
 
