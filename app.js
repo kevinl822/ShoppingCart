@@ -76,7 +76,7 @@ document.querySelector(".container").addEventListener("click", function (event) 
       }
 
       addcart(selectedPokemon)
-      console.log(selectedPokemon) //test//
+      console.log(selectedPokemon) //test
 }}),
 
 //Remove button, grab ammount removed, and push it to cart as negative, and recalculate total//
@@ -88,7 +88,7 @@ document.querySelector(".cart").addEventListener("click", function (event) {
   button.closest(".item").remove();
   const removal = Number(button.getAttribute("data-price"));
   cart.push(-removal)
-  console.log(-removal) //test//
+  console.log(-removal) //test
   cartTotal = 0
       for (i=0; i<cart.length; i++){
         cartTotal += cart[i]
@@ -96,7 +96,7 @@ document.querySelector(".cart").addEventListener("click", function (event) {
       }
 });
 
-//Filter//
+//Listens to when a filter is clicked, removes all shops and then checks which region it filters, only injecting the pokemon that fit the regions
 
 const filterbuttons = document.querySelectorAll(".filterButton");
 filterbuttons.forEach((button) =>
