@@ -32,7 +32,7 @@ function displayShops(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="shop" data-region ="${item.ogRegion}>
+    `<div class="shop" data-region ="${item.ogRegion}">
         <h3 class="text"> ${item.name} </h3>
         <h3 class="text"> No. ${item.dexNum}</h3>
         <h3 class="text"> ${item.ogRegion}</h3>
@@ -58,26 +58,28 @@ function addcart(item) {
   );
 }
 
-//Detects a click in the container, if its a button, grabs the button to push the price to the cart array, and also runs the function for injecting the item into the html cart
+//Adds items into cart, and also push prices to cart//
 
-document.querySelector(".container").addEventListener("click", function (event) {
-  const button = event.target.closest("button");
-  if (!button) return;
-
+const buttons = document.querySelectorAll("button");
+buttons.forEach((button) =>
+  button.addEventListener("click", function (event) {
     const id = Number(button.getAttribute("data-item"));
     const selectedPokemon = pokemon.find((p) => p.dexNum === id);
 
     if (selectedPokemon) {
       cart.push(selectedPokemon.price);
-      cartTotal = 0
-      for (i=0; i<cart.length; i++){
-        cartTotal += cart[i]
-        document.getElementById("total").innerHTML = cartTotal
+
+      cartTotal = 0;
+      for (i = 0; i < cart.length; i++) {
+        cartTotal += cart[i];
+        document.getElementById("total").innerHTML = cartTotal;
       }
 
-      addcart(selectedPokemon)
-      console.log(selectedPokemon) //test
-}}),
+      addcart(selectedPokemon);
+      console.log(selectedPokemon); //test
+    }
+  })
+);
 
 //Remove button, grab ammount removed, and push it to cart as negative, and recalculate total//
 
@@ -96,61 +98,27 @@ document.querySelector(".cart").addEventListener("click", function (event) {
       }
 });
 
-//Listens to when a filter is clicked, removes all shops and then checks which region it filters, only injecting the pokemon that fit the regions
-//According to Whalen just hide and appear the shops instead of removing and injecting (holy chud)
-/*
-const filterbuttons = document.querySelectorAll(".filterButton");
-filterbuttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    const filtering = String(button.getAttribute("data-filter"))
-    const container = document.querySelector(".container")
-    container.innerHTML = ""
-    if (filtering === "kantoFilter"){
-      pokemon.forEach((mon) => {
-      if (mon.ogRegion === "Kanto") {
-        displayShops(mon);
-      }})
-    } 
-    if (filtering === "johtoFilter"){
-      pokemon.forEach((mon) => {
-      if (mon.ogRegion === "Johto") {
-        displayShops(mon);
-      }})
-    } 
-    if (filtering === "paldeaFilter"){
-      pokemon.forEach((mon) => {
-       if (mon.ogRegion === "Paldea") {
-         displayShops(mon);
-      }})
-    } 
-    if (filtering === "allFilter"){
-      pokemon.forEach((mon) => displayShops(mon))
-      }})
-    );
-*/
-
-
-
+//Filter function and event listener for filter clicks
 
 function filterByReg(region) {
   document.querySelectorAll(".shop").forEach((shop) =>  {
     let shopReg = shop.getAttribute("data-region");
-    if (shopReg === region || category === "all"){
-      shop.computedStyleMap.display = "";
+    if (shopReg === region || region === "all"){
+      shop.style.display = "";
     } else {
       shop.style.display = "none";
     }    
  });
 }
 
-const filterbuttons2 = document.querySelectorAll(".filterButton");
-filterbuttons2.forEach((button) =>
+const filterbuttons = document.querySelectorAll(".filterButton");
+filterbuttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-        const filtering2 = String(button.getAttribute("data-filter"))
-        filterByReg(filtering2)
+    const filtering = String(button.getAttribute("data-filter"))
+    filterByReg(filtering)
 }))
 
-//reset filters to kantoFilter and etc.
+
 
 
 
