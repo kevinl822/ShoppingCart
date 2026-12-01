@@ -1,4 +1,4 @@
-
+//Instead of pushing prices into a list, push the actual pokemon 
 //Define the pokemon and cart array//
 
 cart = []
@@ -37,7 +37,7 @@ function displayShops(item) {
         <h3 class="text"> No. ${item.dexNum}</h3>
         <h3 class="text"> ${item.ogRegion}</h3>
         <img class="img" src= ${item.img} alt= ${item.name} width="300">
-        <button type="button" data-item = "${item.dexNum}">Add to Cart for ${item.price} Pokédollars</button>
+        <button type="button" class="addButton" data-addprice ="${item.dexNum}" >Add to Cart for ${item.price} Pokédollars</button>
     </div>`
   );
 }
@@ -46,56 +46,50 @@ pokemon.forEach((mon) => displayShops(mon))
 
 //Injects items into the cart w/ remove buttons//
 
-function addcart(item) {
+function addCart(item) {
   const cart = document.querySelector(".cart");
   cart.insertAdjacentHTML(
     "beforeend",
     `<p class="text item"> 
     ${item.name} ${item.price} Pokédollars 
-    <button type= "button" class= "removebutton" data-price="${item.price}" > Remove </button> 
-    </p> 
-    `
+    <button type= "button" class="removeButton" data-removeprice=" ${item.price}" > Remove </button> 
+    </p>`
   );
 }
 
+//Update cart for removal and adding to cart
+
+function updateCart(value){
+    cart.push(value);
+    console.log(value); //for testing purposes
+    cartTotal = 0;
+    for (i = 0; i < cart.length; i++) {
+      cartTotal += cart[i];
+      document.getElementById("total").innerHTML = cartTotal;
+}}
+
 //Adds items into cart, and also push prices to cart//
 
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll(".addButton")
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    const id = Number(button.getAttribute("data-item"));
+    const id = Number(button.getAttribute("data-addprice"));
     const selectedPokemon = pokemon.find((p) => p.dexNum === id);
-
     if (selectedPokemon) {
-      cart.push(selectedPokemon.price);
-
-      cartTotal = 0;
-      for (i = 0; i < cart.length; i++) {
-        cartTotal += cart[i];
-        document.getElementById("total").innerHTML = cartTotal;
-      }
-
-      addcart(selectedPokemon);
-      console.log(selectedPokemon); //test
+      updateCart(selectedPokemon.price);
+      addCart(selectedPokemon);
+      console.log(selectedPokemon); //for testing purposes
     }
-  })
-);
+  }))
 
 //Remove button, grab ammount removed, and push it to cart as negative, and recalculate total//
 
 document.querySelector(".cart").addEventListener("click", function (event) {
-  const button = event.target.closest(".removebutton");
+  const button = event.target.closest(".removeButton");
   if (!button) return;
-
   button.closest(".item").remove();
-  const removal = Number(button.getAttribute("data-price"));
-  cart.push(-removal)
-  console.log(-removal) //test
-  cartTotal = 0
-      for (i=0; i<cart.length; i++){
-        cartTotal += cart[i]
-        document.getElementById("total").innerHTML = cartTotal
-      }
+  const removal = Number(button.getAttribute("data-removeprice"));
+  updateCart(-removal)
 });
 
 //Filter function and event listener for filter clicks
