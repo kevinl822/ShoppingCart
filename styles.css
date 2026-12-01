@@ -85,7 +85,7 @@ body{
 
 .subtotal{
     display:flex;
-    flex-direction:rows;
+    flex-direction:row;
     gap: 10px
 }
 

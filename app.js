@@ -1,4 +1,5 @@
-//Instead of pushing prices into a list, push the actual pokemon 
+//Instead of pushing prices into a list, push the actual pokemon **DONE
+//maybe try to add stocks, mutliples, and coupon codes
 //Define the pokemon and cart array//
 
 cart = []
@@ -28,7 +29,7 @@ pokemon = [
 
 //Inject "shops" into the container in index.html //
 
-function displayShops(item) {
+function injectShops(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
@@ -37,47 +38,57 @@ function displayShops(item) {
         <h3 class="text"> No. ${item.dexNum}</h3>
         <h3 class="text"> ${item.ogRegion}</h3>
         <img class="img" src= ${item.img} alt= ${item.name} width="300">
-        <button type="button" class="addButton" data-addprice ="${item.dexNum}" >Add to Cart for ${item.price} Pokédollars</button>
+        <button type="button" class="addButton" data-id ="${item.dexNum}" >Add to Cart for ${item.price} Pokédollars</button>
     </div>`
   );
 }
 
-pokemon.forEach((mon) => displayShops(mon))
+pokemon.forEach((mon) => injectShops(mon))
 
 //Injects items into the cart w/ remove buttons//
 
-function addCart(item) {
-  const cart = document.querySelector(".cart");
-  cart.insertAdjacentHTML(
+function injectCart(item) {
+  const HTMLcart = document.querySelector(".cart");
+  HTMLcart.insertAdjacentHTML(
     "beforeend",
     `<p class="text item"> 
     ${item.name} ${item.price} Pokédollars 
-    <button type= "button" class="removeButton" data-removeprice=" ${item.price}" > Remove </button> 
+    <button type= "button" class="removeButton" data-id=" ${item.dexNum}" > Remove </button> 
     </p>`
   );
 }
 
 //Update cart for removal and adding to cart
 
-function updateCart(value){
-    cart.push(value);
-    console.log(value); //for testing purposes
-    cartTotal = 0;
-    for (i = 0; i < cart.length; i++) {
-      cartTotal += cart[i];
-      document.getElementById("total").innerHTML = cartTotal;
-}}
+function updateCart(id,type){
+  if (type === "add"){
+    cart.push(id);
+    //take stock if i want to implement that
+  } else if (type === "remove") {
+    const index = cart.findIndex(cartId => cartId === id);
+    if (index !== -1) {
+    cart.splice(index, 1);
+    //put back stock if i want to implement that
+    }
+  }
+  let subtotal = 0;
+  for (let i = 0; i < cart.length; i++) {
+    let currentPokemon = pokemon.find((p) => p.dexNum === cart[i])
+    subtotal += currentPokemon.price
+    }
+  document.getElementById("total").innerHTML = subtotal
+}
 
 //Adds items into cart, and also push prices to cart//
 
 const buttons = document.querySelectorAll(".addButton")
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    const id = Number(button.getAttribute("data-addprice"));
+    const id = Number(button.getAttribute("data-id"));
     const selectedPokemon = pokemon.find((p) => p.dexNum === id);
     if (selectedPokemon) {
-      updateCart(selectedPokemon.price);
-      addCart(selectedPokemon);
+      updateCart(selectedPokemon.dexNum,"add");
+      injectCart(selectedPokemon);
       console.log(selectedPokemon); //for testing purposes
     }
   }))
@@ -88,8 +99,8 @@ document.querySelector(".cart").addEventListener("click", function (event) {
   const button = event.target.closest(".removeButton");
   if (!button) return;
   button.closest(".item").remove();
-  const removal = Number(button.getAttribute("data-removeprice"));
-  updateCart(-removal)
+  const removal = Number(button.getAttribute("data-id"));
+  updateCart(removal,"remove")
 });
 
 //Filter function and event listener for filter clicks
