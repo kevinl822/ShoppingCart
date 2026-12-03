@@ -1,6 +1,4 @@
-//Instead of pushing prices into a list, push the actual pokemon **DONE
-//maybe try to add stocks, mutliples, and coupon codes
-//Define the pokemon and cart array//
+//Define the pokemon object and cart array//
 
 cart = []
 
@@ -27,7 +25,7 @@ pokemon = [
     {name: "Gholdengo", ogRegion:"Paldea", dexNum:1000, price:250000, img:"1000Gholdengo.png"},
 ]
 
-//Inject "shops" into the container in index.html //
+//Inject "shops" into the container in index.html 
 
 function injectShops(item) {
   const container = document.querySelector(".container");
@@ -45,30 +43,29 @@ function injectShops(item) {
 
 pokemon.forEach((mon) => injectShops(mon))
 
-//Injects items into the cart w/ remove buttons//
+//Injects items into the cart w/ remove buttons
 
 function injectCart(item) {
   const HTMLcart = document.querySelector(".cart");
+
   HTMLcart.insertAdjacentHTML(
     "beforeend",
     `<p class="text item"> 
-    ${item.name} ${item.price} Pokédollars 
-    <button type= "button" class="removeButton" data-id=" ${item.dexNum}" > Remove </button> 
+    ${item.name} ${item.price} Pokédollars
+    <button type="button" class="removeButton" data-id="${item.dexNum}" > Remove </button> 
     </p>`
   );
 }
 
-//Update cart for removal and adding to cart
+//Update cart for removal and adding to cart and also 
 
 function updateCart(id,type){
   if (type === "add"){
     cart.push(id);
-    //take stock if i want to implement that
   } else if (type === "remove") {
     const index = cart.findIndex(cartId => cartId === id);
     if (index !== -1) {
     cart.splice(index, 1);
-    //put back stock if i want to implement that
     }
   }
   let subtotal = 0;
@@ -79,7 +76,7 @@ function updateCart(id,type){
   document.getElementById("total").innerHTML = subtotal
 }
 
-//Adds items into cart, and also push prices to cart//
+//Adds items into  HTML cart, and also push prices to cart using a function
 
 const buttons = document.querySelectorAll(".addButton")
 buttons.forEach((button) =>
@@ -93,7 +90,7 @@ buttons.forEach((button) =>
     }
   }))
 
-//Remove button, grab ammount removed, and push it to cart as negative, and recalculate total//
+//Removes the HMTL item in the cart and also splices said item from cart
 
 document.querySelector(".cart").addEventListener("click", function (event) {
   const button = event.target.closest(".removeButton");
