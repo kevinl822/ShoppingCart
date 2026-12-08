@@ -80,7 +80,7 @@ function updateCart(id,type){
 
 const buttons = document.querySelectorAll(".addButton")
 buttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
+  button.addEventListener("click", function () {
     const id = Number(button.getAttribute("data-id"));
     const selectedPokemon = pokemon.find((p) => p.dexNum === id);
     if (selectedPokemon) {
@@ -92,7 +92,7 @@ buttons.forEach((button) =>
 
 //Removes the HMTL item in the cart and also splices said item from cart
 
-document.querySelector(".cart").addEventListener("click", function (event) {
+document.querySelector(".cart").addEventListener("click", function () {
   const button = event.target.closest(".removeButton");
   if (!button) return;
   button.closest(".item").remove();
@@ -115,7 +115,7 @@ function filterByReg(region) {
 
 const filterbuttons = document.querySelectorAll(".filterButton");
 filterbuttons.forEach((button) =>
-  button.addEventListener("click", function (event) {
+  button.addEventListener("click", function () {
     const filtering = String(button.getAttribute("data-filter"))
     filterByReg(filtering)
 }))
